@@ -1,4 +1,4 @@
-/* 页面基础样式 */
+/* 原样式 */
 * {
     margin: 0;
     padding: 0;
@@ -7,35 +7,32 @@
 
 body {
     font-family: 'Dancing Script', cursive;
-    background-color: #f5f5f5;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    flex-direction: column;
+    background-color: #fef5f5;
+    overflow: hidden;
     text-align: center;
+}
+
+.container {
+    margin-top: 60px;
 }
 
 .gift-box {
     font-size: 5em;
     cursor: pointer;
-    transition: transform 0.3s ease-in-out;
-    display: inline-block;
-    margin-bottom: 20px;
     position: relative;
+    margin-bottom: 20px;
 }
 
-/* 彩带样式 */
+/* 原彩带 */
 .ribbons {
     position: absolute;
     top: 50%;
     left: 50%;
     width: 100%;
     height: 100%;
-    display: none; /* 彩带初始隐藏 */
+    display: none;
     pointer-events: none;
 }
-
 .ribbons span {
     position: absolute;
     background-color: #ff6347;
@@ -44,30 +41,14 @@ body {
     opacity: 0;
     animation: ribbonAnimation 1.5s forwards;
 }
-
-/* 彩带动画 */
 @keyframes ribbonAnimation {
-    0% {
-        transform: translate(0, 0) rotate(0deg);
-        opacity: 1;
-    }
-    100% {
-        transform: translate(var(--x), var(--y)) rotate(720deg);
-        opacity: 0;
-    }
+    0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+    100% { transform: translate(var(--x), var(--y)) rotate(720deg); opacity: 0; }
 }
 
-/* 祝福语样式 */
-.message {
-    display: none;
-    font-size: 3em;
-    font-family: 'Brush Script MT', cursive;
-    color: black;
-}
-
-/* 手写信纸样式 */
+/* 信纸 */
 .letter {
-    display: none;  /* 默认隐藏信纸 */
+    display: none;
     position: absolute;
     top: 20%;
     left: 50%;
@@ -76,31 +57,86 @@ body {
     background-color: #fff5e6;
     border: 1px solid #ffb6c1;
     padding: 20px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
     border-radius: 8px;
-    animation: letterFly 2s forwards;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
     opacity: 0;
+    animation: letterFly 2s forwards;
 }
-
 .letter-content {
     font-family: 'Brush Script MT', cursive;
-    font-size: 1em;
-    color: #333;
-    line-height: 1.5;
+    font-size: 1.4em;
+}
+@keyframes letterFly {
+    0% { transform: translateX(-50%) scale(0.5) rotate(90deg); opacity: 0; }
+    100% { transform: translateX(-50%) scale(1) rotate(0deg); opacity: 1; }
 }
 
-@keyframes letterFly {
-    0% {
-        transform: translateX(-50%) scale(0.5) rotate(90deg);
-        opacity: 0;
-    }
-    50% {
-        transform: translateX(-50%) scale(1.1) rotate(45deg);
-        opacity: 0.7;
+/* 祝福语 */
+.message {
+    display: none;
+    font-size: 3em;
+    margin-top: 20px;
+}
+
+/* ============================ */
+/* 新增：彩带雨 confetti        */
+/* ============================ */
+.confetti-piece {
+    position: fixed;
+    top: -10px;
+    width: 8px;
+    height: 15px;
+    animation: fall 3s linear infinite;
+}
+@keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* ============================ */
+/* 新增：浪漫花瓣               */
+/* ============================ */
+#petals {
+    pointer-events: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.petal {
+    position: absolute;
+    width: 12px;
+    height: 16px;
+    background: pink;
+    border-radius: 70% 30% 70% 30%;
+    opacity: 0.9;
+    animation: petalFall linear infinite;
+}
+
+@keyframes petalFall {
+    0% { 
+        transform: translateY(-10vh) rotate(0deg);
     }
     100% {
-        transform: translateX(-50%) scale(1) rotate(0deg);
-        opacity: 1;
+        transform: translateY(110vh) rotate(360deg);
     }
 }
 
+/* ============================ */
+/* 音乐播放按钮                 */
+/* ============================ */
+.music-btn {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    padding: 10px 16px;
+    border: none;
+    background: #ff6b81;
+    color: white;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    z-index: 999;
+    display: none;
+}
