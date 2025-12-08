@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>浪漫动画演示</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+<style>
+/* ==================== 基础样式 ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Dancing Script', cursive;
+    background-color: #fef5f5;
+    overflow: hidden;
+    text-align: center;
+}
+
+.container {
+    margin-top: 60px;
+}
+
+.gift-box {
+    font-size: 5em;
+    cursor: pointer;
+    position: relative;
+    margin-bottom: 20px;
+    transition: transform 0.3s;
+}
+
+.gift-box:hover {
+    transform: scale(1.2);
+}
+
+/* 彩带 */
+.ribbons {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.ribbons span {
+    position: absolute;
+    background-color: #ff6347;
+    width: 5px;
+    height: 20px;
+    opacity: 0;
+    animation: ribbonAnimation 1.5s forwards;
+}
+
+@keyframes ribbonAnimation {
+    0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+    100% { transform: translate(var(--x), var(--y)) rotate(720deg); opacity: 0; }
+}
+
+/* 信纸 */
+.letter {
+    display: none;
+    position: absolute;
+    top: -100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    max-width: 800px;
+    background-color: #fff5e6;
+    border: 1px solid #ffb6c1;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    opacity: 0;
+    font-family: 'Brush Script MT', cursive;
+    font-size: 1.4em;
+    white-space: pre-wrap;
+}
+
+.letter.fly-in {
+    display: block;
+    animation: letterFly 1.5s forwards;
+}
+
+@keyframes letterFly {
+    0% { top: -100%; transform: translateX(-50%) scale(0.5) rotate(90deg); opacity: 0; }
+    60% { top: 25%; transform: translateX(-50%) scale(1.1) rotate(0deg); opacity: 1; }
+    100% { top: 20%; transform: translateX(-50%) scale(1) rotate(0deg); opacity: 1; }
+}
+
+/* 彩带雨 confetti */
+.confetti-piece {
+    position: fixed;
+    top: -10px;
+    width: 8px;
+    height: 15px;
+    background-color: #ff6347;
+    animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* 浪漫花瓣 */
+#petals {
+    pointer-events: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.petal {
+    position: absolute;
+    width: 12px;
+    height: 16px;
+    background: pink;
+    border-radius: 70% 30% 70% 30%;
+    opacity: 0.9;
+    animation: petalFall linear infinite;
+}
+
+@keyframes petalFall {
+    0% { transform: translateY(-10vh) rotate(0deg); }
+    100% { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* 音乐播放按钮 */
+.music-btn {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    padding: 10px 16px;
+    border: none;
+    background: #ff6b81;
+    color: white;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    z-index: 999;
+    display: none;
+    transition: opacity 0.5s;
+}
+.music-btn.show {
+    display: block;
+    opacity: 1;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="gift-box">🎁</div>
+    <div class="ribbons"></div>
+    <div class="letter"></div>
+    <div class="message">💖 恭喜！ 💖</div>
+</div>
+
+<div id="petals"></div>
+<button class="music-btn">🎵 播放音乐</button>
+<audio id="bg-music" src="your-music.mp3" loop></audio>
+
+<script>
+// ================= 彩带动画 =================
+const giftBox = document.querySelector('.gift-box');
+const ribbonsContainer = document.querySelector('.ribbons');
+const letter = document.querySelector('.letter');
+const message = document.querySelector('.message');
+const musicBtn = document.querySelector('.music-btn');
+const bgMusic = document.getElementById('bg-music');
+
+const letterText = `亲爱的朋友：\n\n祝你每天都开心，幸福满满！\n愿你的生活像花瓣一样轻盈美好！💖`;
+
+giftBox.addEventListener('click', () => {
+    // 彩带动画
+    for(let i=0; i<30; i++){
+        const span = document.createElement('span');
+        const x = Math.random()*400 - 200 + 'px';
+        const y = Math.random()*400 - 200 + 'px';
+        span.style.setProperty('--x', x);
+        span.style.setProperty('--y', y);
+        ribbonsContainer.appendChild(span);
+    }
+    setTimeout(() => ribbonsContainer.innerHTML='', 1500);
+
+    // 信纸飞入
+    letter.classList.add('fly-in');
+
+    // 花瓣持续飘落
+    createPetals(50);
+
+    // 音乐按钮显示
+    musicBtn.classList.add('show');
+
+    // 文字打字效果
+    typeLetter(letterText, letter, 50);
+
+    // 祝福语渐显
+    message.style.display = 'block';
+    setTimeout(() => message.style.opacity = 1, 2000);
+});
+
+// ================= 音乐按钮 =================
+musicBtn.addEventListener('click', () => {
+    if(bgMusic.paused){
+        bgMusic.play();
+        musicBtn.textContent = '🔇 停止音乐';
+    } else {
+        bgMusic.pause();
+        musicBtn.textContent = '🎵 播放音乐';
+    }
+});
+
+// ================= 花瓣动画 =================
+function createPetals(count){
+    const petalsContainer = document.getElementById('petals');
+    for(let i=0;i<count;i++){
+        const petal = document.createElement('div');
+        petal.className = 'petal';
+        petal.style.left = Math.random()*100 + 'vw';
+        petal.style.animationDuration = (3 + Math.random()*3) + 's';
+        petal.style.animationDelay = Math.random()*5 + 's';
+        petalsContainer.appendChild(petal);
+    }
+}
+
+// ================= 打字效果函数 =================
+function typeLetter(text, container, speed){
+    container.textContent = '';
+    let index = 0;
+    function type(){
+        if(index < text.length){
+            container.textContent += text[index];
+            index++;
+            setTimeout(type, speed);
+        }
+    }
+    type();
+}
+</script>
+
+</body>
+</html>
